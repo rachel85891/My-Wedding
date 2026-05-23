@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הספירה לאחור לחתונה</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f9f1d0;
+            --dark-gray: #2c3e50;
+            --cream: #fdf5e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Assistant', 'Segoe UI', sans-serif;
+            background-color: var(--cream);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* אפקט חלקיקי זהב עדינים ברקע */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            animation: moveDust 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes moveDust {
+            from { background-position: 0 0; }
+            to { background-position: 500px 500px; }
+        }
+
+        .main-card {
+            background: white;
+            padding: 50px;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 1px solid var(--gold);
+            position: relative;
+            max-width: 700px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        /* מסגרת עיטור פנימית עדינה */
+        .main-card::after {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--gold);
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .rings-icon {
+            font-size: 50px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            animation: pulseRing 3s infinite ease-in-out;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(3deg); }
+        }
+
+        .wedding-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 52px; /* הגדלנו כדי שיבלוט וייראה אצילי */
+            background: linear-gradient(45deg, #d4af37, #f9f1d0); /* שומר על גוון הזהב היוקרתי */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: -10px; /* מצמצם רווחים לכותרת הבאה */
+        }
+
+        h1 {
+            font-size: 42px;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hebrew-date {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 35px;
+            display: block;
+            border-bottom: 1px solid var(--gold-light);
+            padding-bottom: 15px;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .count-box {
+            flex: 1;
+            padding: 20px 10px;
+            background: var(--cream);
+            border-bottom: 3px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .count-box:hover {
+            transform: translateY(-3px);
+            background: var(--gold-light);
+        }
+
+        .num {
+            display: block;
+            font-size: 38px;
+            font-weight: bold;
+            color: var(--dark-gray);
+            line-height: 1.2;
+        }
+
+        .label {
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* כפתור אקסל יוקרתי */
+        .excel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--dark-gray);
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--dark-gray);
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .excel-btn:hover {
+            background: transparent;
+            color: var(--dark-gray);
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .excel-btn i {
+            color: #27ae60;
+            font-size: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .countdown-grid { 
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            h1 { font-size: 32px; }
+            .main-card { padding: 35px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="rings-icon">
+            <i class="fas fa-ring"></i>
+        </div>
+        <h1 class="wedding-names">Binyamin & Racheli</h1>
+        <h1>מתחתנים!</h1>
+        <span class="hebrew-date">יום שלישי, י"ב באלול תשפ"ו </span>
+
+        <div class="countdown-grid" id="wedding-timer">
+            </div>
+
+        <a href="https://docs.google.com/spreadsheets/d/1F-_8q16Sy53yUjUi-_dBcL2HU18GwTdcYqnqRU4KQ-M/edit?gid=1131117104#gid=1131117104" class="excel-btn" target="_blank">
+            <i class="fas fa-file-excel"></i>
+            מעבר לטבלת אקסל של החתונה
+        </a>
+    </div>
+
+    <script>
+        // הגדרת תאריך היעד המדויק: 25 באוגוסט 2026 בשעה 19:30 (7:30 בערב)
+        const targetTime = new Date("2026-08-25T19:30:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetTime - now;
+            const timerElement = document.getElementById('wedding-timer');
+
+            if (difference <= 0) {
+                timerElement.innerHTML = "<h2 style='color: var(--gold); font-weight: 300; width: 100%; grid-column: span 2;'>קול ששון וקול שמחה! האירוע החל! 🎊</h2>";
+                return;
+            }
+
+            // חישוב ימים, שעות, דקות ושניות
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((difference / (1000 * 60)) % 60);
+            const seconds = Math.floor((difference / 1000) % 60);
+
+            // עדכון ה-HTML בצורה דינמית
+            timerElement.innerHTML = `
+                <div class="count-box"><span class="num">${days}</span><span class="label">ימים</span></div>
+                <div class="count-box"><span class="num">${hours}</span><span class="label">שעות</span></div>
+                <div class="count-box"><span class="num">${minutes}</span><span class="label">דקות</span></div>
+                <div class="count-box"><span class="num">${seconds}</span><span class="label">שניות</span></div>
+            `;
+        }
+
+        // הפעלה מיידית ולאחר מכן עדכון בכל שנייה (1000 מילישניות)
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
